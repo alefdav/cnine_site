@@ -514,6 +514,215 @@ Parar só o processo da prévia que este passo iniciou. Apagar `$TEMP/r2-check.e
 
 ---
 
+### Task 6b: Vídeos com suporte a Range no Worker
+
+Motivo: os static assets do Workers respondem `200` com o arquivo inteiro a pedidos com `Range`. Não há `206`, `Content-Range` nem `Accept-Ranges` (documentação Cloudflare, "Static assets → Billing and limitations → Range requests"). O Safari exige range para tocar vídeo. A saída documentada é:
+1. mandar os caminhos de vídeo primeiro ao Worker (`assets.run_worker_first`);
+2. buscar o arquivo com `env.ASSETS.fetch()`;
+3. devolver `206` com os bytes pedidos.
+
+O OpenNext permite um worker próprio que embrulha o `.open-next/worker.js` gerado.
+
+Hoje só existe 1 vídeo: `public/do-zero/vsl-do-zero-v1.mp4` (6,8 MB). A página o referencia em `lib/do-zero.ts:650`. A regra cobre qualquer `.mp4` em `public/`.
+
+**Files:**
+- Create: `lib/byte-range.ts` (função pura: interpreta o cabeçalho Range)
+- Create: `tests/byte-range.test.ts`
+- Create: `custom-worker.ts` (raiz do repo: embrulha o worker do OpenNext)
+- Modify: `wrangler.jsonc` (`main` e `assets.run_worker_first`)
+- Modify: `docs/superpowers/plans/2026-12-14-cloudflare-workers.md` (inserir esta tarefa depois da Task 6)
+
+- [ ] **Step 1: Teste que falha — `tests/byte-range.test.ts`**
+
+```ts
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseByteRange } from '@/lib/byte-range';
+
+test('sem cabeçalho Range: arquivo inteiro', () => {
+  assert.equal(parseByteRange(null, 1000), null);
+});
+
+test('bytes=0-99 devolve os 100 primeiros', () => {
+  assert.deepEqual(parseByteRange('bytes=0-99', 1000), { start: 0, end: 99 });
+});
+
+test('fim aberto vai até o último byte', () => {
+  assert.deepEqual(parseByteRange('bytes=500-', 1000), { start: 500, end: 999 });
+});
+
+test('fim além do tamanho é cortado no último byte', () => {
+  assert.deepEqual(parseByteRange('bytes=900-5000', 1000), { start: 900, end: 999 });
+});
+
+test('sufixo: os últimos N bytes', () => {
+  assert.deepEqual(parseByteRange('bytes=-100', 1000), { start: 900, end: 999 });
+  assert.deepEqual(parseByteRange('bytes=-5000', 1000), { start: 0, end: 999 });
+});
+
+test('início além do fim ou faixa invertida é inválido (416)', () => {
+  assert.equal(parseByteRange('bytes=1000-', 1000), 'unsatisfiable');
+  assert.equal(parseByteRange('bytes=50-10', 1000), 'unsatisfiable');
+  assert.equal(parseByteRange('bytes=-0', 1000), 'unsatisfiable');
+});
+
+test('formato que não entendemos (várias faixas, outra unidade, lixo): ignora e manda o arquivo inteiro', () => {
+  assert.equal(parseByteRange('bytes=0-10,20-30', 1000), null);
+  assert.equal(parseByteRange('items=0-10', 1000), null);
+  assert.equal(parseByteRange('bytes=abc', 1000), null);
+});
+```
+
+- [ ] **Step 2: Rodar e ver falhar**
+
+Run: `npm test`
+Expected: FAIL. O módulo `lib/byte-range` não existe.
+
+- [ ] **Step 3: Implementar `lib/byte-range.ts`**
+
+```ts
+/*
+  Interpreta um cabeçalho Range de uma faixa só (RFC 9110 §14.1.2).
+  null: sem Range ou formato não suportado, devolve o arquivo inteiro (200).
+  'unsatisfiable': faixa fora do arquivo (416).
+*/
+export type ByteRange = { start: number; end: number };
+
+export function parseByteRange(header: string | null, size: number): ByteRange | 'unsatisfiable' | null {
+  if (!header) return null;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!m || (m[1] === '' && m[2] === '')) return null;
+
+  if (m[1] === '') {
+    const suffix = Number(m[2]);
+    if (suffix === 0) return 'unsatisfiable';
+    return { start: Math.max(0, size - suffix), end: size - 1 };
+  }
+
+  const start = Number(m[1]);
+  const end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  if (start >= size || start > end) return 'unsatisfiable';
+  return { start, end };
+}
+```
+
+- [ ] **Step 4: Rodar e ver passar**
+
+Run: `npm test`
+Expected: `# pass 22`, `# fail 0`.
+
+- [ ] **Step 5: `custom-worker.ts` (raiz)**
+
+```ts
+// @ts-ignore `.open-next/worker.js` é gerado no build do OpenNext
+import { default as handler } from './.open-next/worker.js';
+import { parseByteRange } from './lib/byte-range';
+
+/*
+  Os static assets do Workers ignoram Range (sempre 200 com o arquivo inteiro), e o Safari
+  precisa de 206 para tocar vídeo. Os .mp4 vêm primeiro para cá (assets.run_worker_first
+  em wrangler.jsonc); o resto segue para o Next via OpenNext.
+*/
+export default {
+  async fetch(request: Request, env: CloudflareEnv, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname.endsWith('.mp4') && (request.method === 'GET' || request.method === 'HEAD')) {
+      return serveVideo(request, env);
+    }
+    return handler.fetch(request, env, ctx);
+  },
+} satisfies ExportedHandler<CloudflareEnv>;
+
+async function serveVideo(request: Request, env: CloudflareEnv): Promise<Response> {
+  const asset = await env.ASSETS.fetch(new Request(request.url, { method: 'GET' }));
+  if (!asset.ok) return asset;
+
+  const body = await asset.arrayBuffer();
+  const size = body.byteLength;
+  const headers = new Headers(asset.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  headers.delete('Content-Length');
+
+  const range = parseByteRange(request.headers.get('Range'), size);
+  if (range === 'unsatisfiable') {
+    headers.set('Content-Range', `bytes */${size}`);
+    return new Response(null, { status: 416, headers });
+  }
+  if (range === null) {
+    headers.set('Content-Length', String(size));
+    return new Response(request.method === 'HEAD' ? null : body, { status: 200, headers });
+  }
+
+  headers.set('Content-Range', `bytes ${range.start}-${range.end}/${size}`);
+  headers.set('Content-Length', String(range.end - range.start + 1));
+  const part = request.method === 'HEAD' ? null : body.slice(range.start, range.end + 1);
+  return new Response(part, { status: 206, headers });
+}
+```
+
+Se o build do OpenNext exportar outros símbolos que o `wrangler.jsonc` usa (Durable Objects como `DOQueueHandler` ou `DOShardedTagCache`), reexportar também. Este projeto não usa nenhum. Conferir com `grep -n "^export" .open-next/worker.js` depois do build.
+
+- [ ] **Step 6: `wrangler.jsonc`**
+
+- `"main": ".open-next/worker.js"` vira `"main": "custom-worker.ts"`.
+- Em `"assets"`, acrescentar `"run_worker_first": ["/*.mp4", "/**/*.mp4"]`.
+
+Se o wrangler recusar esse padrão, checar a sintaxe aceita na documentação de `run_worker_first`: o padrão é glob, e `**` pode não ser suportado. Nesse caso usar `["/do-zero/*.mp4"]` e anotar.
+
+- [ ] **Step 7: Tipos, lint e testes**
+
+Run: `npx tsc --noEmit && npm test && npm run lint`
+Expected:
+- `tsc` limpo, e o `@ts-ignore` cobre o import do arquivo gerado;
+- `# pass 22`;
+- lint sem erro novo. O erro já existente em `components/footer.tsx` não conta.
+
+Se o `tsc` reclamar de `custom-worker.ts` antes do build existir, manter o `@ts-ignore`. Não excluir o arquivo do `tsconfig`.
+
+- [ ] **Step 8: Build e prévia local**
+
+```bash
+WRANGLER_HIDE_BANNER=true npx opennextjs-cloudflare build 2>&1 | tail -3
+npx opennextjs-cloudflare preview --port 8788 > "$TEMP/cnine-preview.log" 2>&1 &
+```
+
+Esperar `Ready on`. Depois, com `B=http://127.0.0.1:8788`:
+
+```bash
+curl -s -o /dev/null -D - -H 'Range: bytes=0-99' $B/do-zero/vsl-do-zero-v1.mp4 | grep -iE '^HTTP|content-range|content-length|accept-ranges|content-type'
+curl -s -o /dev/null -w '%{http_code} %{size_download}\n' $B/do-zero/vsl-do-zero-v1.mp4
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Range: bytes=99999999-' $B/do-zero/vsl-do-zero-v1.mp4
+curl -s -H 'Range: bytes=1000-1999' $B/do-zero/vsl-do-zero-v1.mp4 | cmp - <(tail -c +1001 public/do-zero/vsl-do-zero-v1.mp4 | head -c 1000) && echo "bytes iguais"
+for p in / /do-zero-ao-lancamento /morar-no-paraguai /sitemap.xml; do echo "$(curl -s -o /dev/null -w '%{http_code}' $B$p) $p"; done
+curl -s -o /dev/null -w '%{http_code}\n' "$B/api/ebook/paraguai/download?pix=invalido"
+```
+
+Expected:
+- **Range 0-99:** `HTTP/1.1 206`, `Content-Range: bytes 0-99/6864721`, `Content-Length: 100`, `Accept-Ranges: bytes`, `Content-Type: video/mp4`.
+- **Sem Range:** `200 6864721`.
+- **Range fora do arquivo:** `416`.
+- **Range 1000-1999:** `bytes iguais`.
+- **Páginas:** `200` nas 4.
+- **Download com Pix inválido:** `403`.
+
+Parar só a prévia que este passo iniciou.
+
+- [ ] **Step 9: Tamanho**
+
+Run: `WRANGLER_HIDE_BANNER=true npx wrangler deploy --dry-run --outdir "$TEMP/cnine-dry" 2>&1 | grep -i gzip`
+Expected: gzip ainda bem abaixo de 10240 KiB.
+
+- [ ] **Step 10: Commit**
+
+Também inserir esta tarefa no plano, entre a Task 6 e a Task 7, com o mesmo texto.
+
+```bash
+git add lib/byte-range.ts tests/byte-range.test.ts custom-worker.ts wrangler.jsonc docs/superpowers/plans/2026-12-14-cloudflare-workers.md
+git commit -m "feat: vídeos .mp4 com Range (206) no Worker, para o Safari tocar o VSL"
+```
+
+---
+
 ### Task 7: Bucket, segredos e primeira publicação no workers.dev
 
 Executada pelo controlador (sessão principal), não por subagente: mexe na conta Cloudflare.

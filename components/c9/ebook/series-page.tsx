@@ -11,6 +11,8 @@ import { SalesTracking } from '@/components/ebook/sales-tracking';
 import { BuyBlock, DraftBanner, EbookFooter, EbookNav, StickyBuy } from '@/components/c9/ebook/chrome';
 import { Author, Band, Closing, Faq, FaqJsonLd, Fit, Offer, Pain, Sample } from '@/components/c9/ebook/sections';
 import { PixSheet } from '@/components/c9/ebook/pix-sheet';
+import { TopBuy } from '@/components/c9/ebook/top-buy';
+import { BuyTrigger } from '@/components/ebook/pix/buy-trigger';
 
 /*
   Página VSL da série (6 livros num Pix, a Biblioteca de Prompts como order
@@ -61,6 +63,7 @@ export function SeriesPageView() {
   const S = DZ_SERIES;
   const label = `Quero a série por ${P.priceLabel}`;
   const meta = `6 livros, ${P.pages} páginas, download na hora`;
+  const navLabel = `Comprar · ${P.priceLabel}`;
 
   return (
     <>
@@ -71,7 +74,14 @@ export function SeriesPageView() {
       <section className="hero eb vsl">
         <HeroClouds />
         <div className="floor" />
-        <EbookNav right={<span className="eb-ed">Conferido em {DZ_EDITION}</span>} />
+        <EbookNav
+          id="dz-nav"
+          right={
+            <BuyTrigger placement="nav" className="eb-nbuy">
+              {navLabel}
+            </BuyTrigger>
+          }
+        />
         <div className="w hv">
           <h1>
             {S.h1[0]}
@@ -198,6 +208,7 @@ export function SeriesPageView() {
       <Closing h2={'Os cinco minutos, a IA faz.\nO resto, agora, você sabe.'} meta={meta} label={label} seed={77} />
       <EbookFooter />
       <StickyBuy ebook={P} label="Quero a série" />
+      <TopBuy navId="dz-nav" label={navLabel} />
       <PixSheet ebook="dz-serie" bumpPitch={BUMP_PITCH} />
 
       <FaqJsonLd

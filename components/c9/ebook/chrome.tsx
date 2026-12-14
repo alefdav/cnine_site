@@ -11,9 +11,9 @@ import { Arrow } from '@/components/c9/icon';
   no celular, faixa de rascunho e rodapé curto.
 */
 
-export function EbookNav({ right }: { right: React.ReactNode }) {
+export function EbookNav({ right, id }: { right: React.ReactNode; id?: string }) {
   return (
-    <header className="nav">
+    <header className="nav" id={id}>
       <span className="logo">C9.</span>
       <div className="nr">{right}</div>
     </header>

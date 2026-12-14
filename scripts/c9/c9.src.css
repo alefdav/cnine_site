@@ -377,6 +377,12 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; bord
 .eb-ed { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--on-soft) }
 a.eb-ed { border: 1px solid var(--on-line); background: var(--on-fill); border-radius: 99px; padding: 8px 16px; transition: border-color .16s ease }
 a.eb-ed:hover { border-color: var(--on-faint) }
+.eb-nbuy { white-space: nowrap; border-radius: 99px; padding: 10px 20px; font-size: 14px; font-weight: 800; background: linear-gradient(180deg, var(--cta-1), var(--cta-2)); color: var(--cta-ink); box-shadow: 0 6px 20px var(--glow); transition: transform .16s ease, box-shadow .16s ease }
+.eb-nbuy:hover { transform: translateY(-1px); box-shadow: 0 10px 28px var(--glow) }
+.eb-nbuy:active { transform: translateY(0) }
+.eb-top { position: fixed; z-index: 40; top: 0; left: 0; right: 0; background: var(--night); color: var(--on); border-bottom: 1px solid var(--on-line); box-shadow: 0 10px 30px rgba(10, 18, 34, .25); transform: translateY(-110%); transition: transform .22s ease }
+.eb-top[data-show] { transform: none }
+.eb-top-w { height: 64px; width: min(1360px, 100% - 32px); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px }
 .hero.eb h1 { font-size: 60px }
 .hero.eb .badge { margin-bottom: 24px }
 /* VSL: topo em coluna, vídeo grande no meio */
@@ -619,6 +625,7 @@ div.eb-bk { cursor: default }
   .eb-card h2 { font-size: 30px }
   .eb-pay strong { font-size: 52px }
   .eb-sticky { display: flex }
+  .eb-top { display: none }
   .eb-foot { padding-bottom: 120px }
   .eb-ty .hg { padding-bottom: 180px }
 }
@@ -640,7 +647,8 @@ div.eb-bk { cursor: default }
   .eb-shelf .grid { gap: 8px }
 }
 @media (prefers-reduced-motion: reduce) {
-  .eb-bk, .eb-copy, a.eb-ed { transition: none }
+  .eb-bk, .eb-copy, a.eb-ed, .eb-nbuy, .eb-top { transition: none }
+  .eb-nbuy:hover { transform: none }
   .eb-bk:hover { transform: none }
   .eb-sheet .wait i { animation: none }
 }

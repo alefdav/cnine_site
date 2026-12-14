@@ -642,12 +642,12 @@ export const DZ_SERIES = {
 };
 
 /*
-  O VSL da página (brand/vsl-do-zero). Mora no Cloudflare R2; `src` vazio
-  mostra o mosaico das capas no lugar. Versão nova do vídeo = arquivo novo
+  O VSL da página (brand/vsl-do-zero, versão 720p). Servido de public/ pelo
+  CDN da Vercel; `src` vazio mostra o mosaico das capas no lugar. Versão nova do vídeo = arquivo novo
   (-v2, -v3), para não brigar com cache.
 */
 export const DZ_VSL = {
-  src: '',
+  src: '/do-zero/vsl-do-zero-v1.mp4',
   poster: '/do-zero/vsl-poster.webp',
   width: 1280,
   height: 720,

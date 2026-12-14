@@ -1,24 +1,13 @@
-import { createDecipheriv } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
 import { AbacatePayError, getPix } from '@/lib/abacatepay';
+import { decryptEbook, ebookKey } from '@/lib/ebook-crypto';
+import { loadEncryptedEbook } from '@/lib/ebook-source';
 import { PIX_ID_PATTERN, resolvePurchase, type Ebook, type Purchase } from '@/lib/ebooks';
 
-/*
-  O repo é público, então o PDF pago fica cifrado em private/ (AES-256-GCM,
-  gerado por scripts/encrypt-ebook.mjs) e só é decifrado aqui. Todos os guias
-  usam a mesma chave: EBOOK_PDF_KEY, ou EBOOK_PARAGUAI_PDF_KEY, o nome antigo.
-  Formato: iv (12) + tag (16) + texto cifrado.
-*/
+/* PDF pago decifrado. Cifra e chave em lib/ebook-crypto.ts; de onde vêm os bytes em lib/ebook-source.ts. */
 export async function readEbook(ebook: Ebook): Promise<Buffer> {
   if (!ebook.encryptedFile) throw new Error(`${ebook.slug} não tem arquivo próprio (pacote)`);
-  const key = Buffer.from(process.env.EBOOK_PDF_KEY ?? process.env.EBOOK_PARAGUAI_PDF_KEY ?? '', 'base64');
-  if (key.length !== 32) throw new Error('EBOOK_PDF_KEY ausente ou inválida');
-
-  const blob = await readFile(path.join(process.cwd(), 'private', ebook.encryptedFile));
-  const decipher = createDecipheriv('aes-256-gcm', key, blob.subarray(0, 12));
-  decipher.setAuthTag(blob.subarray(12, 28));
-  return Buffer.concat([decipher.update(blob.subarray(28)), decipher.final()]);
+  const key = ebookKey();
+  return decryptEbook(await loadEncryptedEbook(ebook.encryptedFile), key);
 }
 
 /* `error`: a AbacatePay não respondeu; vale tentar de novo, não é compra inválida. */

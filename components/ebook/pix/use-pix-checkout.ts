@@ -131,6 +131,7 @@ export function usePixCheckout(slug: EbookSlug) {
   // Quem volta do app do banco com um Pix pendente já pago vai direto ao download.
   useEffect(() => {
     const pending = loadPending(slug);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- consulta única na montagem; o setState acontece após o await
     if (pending) void checkStatus(pending);
   }, [checkStatus, slug]);
 
@@ -153,6 +154,7 @@ export function usePixCheckout(slug: EbookSlug) {
   useEffect(() => {
     if (step === 'qr' && pix && new Date(pix.expiresAt).getTime() <= now) {
       savePending(slug, null);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- expira o Pix quando o relógio passa de expiresAt
       setPix(null);
       setStep('expired');
     }

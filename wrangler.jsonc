@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cnine-site",
+  "account_id": "ede61d3db4eb793db89e41260460a059",
+  "main": "custom-worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": ["/*.mp4", "/**/*.mp4"]
+  },
+  "r2_buckets": [
+    // PDFs cifrados dos guias (private/*.pdf.enc). Bucket privado, sem domínio público.
+    { "binding": "EBOOKS", "bucket_name": "cnine-ebooks" }
+  ],
+  "observability": { "enabled": true }
+}

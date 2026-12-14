@@ -43,3 +43,8 @@ entregas/
 
 # playwright mcp
 /.playwright-mcp/
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/
+.dev.vars*

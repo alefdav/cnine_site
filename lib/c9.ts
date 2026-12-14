@@ -28,4 +28,4 @@ export function waQuestion(topic: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Oi! Tenho uma pergunta sobre ${topic}.`)}`;
 }
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://c9company.com.br';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://cnine.company';

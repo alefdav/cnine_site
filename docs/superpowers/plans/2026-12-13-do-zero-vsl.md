@@ -390,14 +390,21 @@ git commit -m "feat(do-zero): páginas avulsas redirecionam (301) para a série"
 
 - [ ] **Step 1: Reescrever os campos de `DZ_SERIES`**
 
+Vocabulário da pesquisa de palavras (OpenSEO, Brasil, 2026-12-13): o público escreve "criar app com IA" (3.600/mês, KD 0), "criar site com IA" (4.400), "créditos lovable" (2.400 + 2.400 com acento), "lovable é gratuito" (590), "vibe coding" (33.100). "Sem programar" quase não é buscado (30/mês): fica no corpo, não no título.
+
 ```ts
-  seoTitle: 'Do Zero ao Lançamento: crie e lance seu projeto com IA, sem programar | 6 ebooks',
+  seoTitle: 'Criar app com IA, do zero ao primeiro cliente | 6 ebooks',
   description:
-    'Série com 6 ebooks em PDF: o método da ideia ao primeiro cliente, as trilhas Lovable e Claude, onde publicar de graça, tendências e a memória do projeto. R$ 47 no Pix.',
+    '6 ebooks para criar app ou site com IA sem programar: validar a ideia, usar o Lovable sem queimar créditos, publicar de graça e cobrar. R$ 47 no Pix.',
   h1: ['Criar o app com IA leva cinco minutos.', 'O difícil é o que vem depois.'] as [string, string],
-  lede: 'Seis livros com o caminho da ideia ao primeiro cliente, sem saber programar: o que construir, como validar, construir em etapas, publicar e cobrar. Tudo começa no plano grátis das ferramentas.',
+  lede: 'Seis livros com o que vem depois do código: o que construir, como validar, como usar o Lovable sem queimar os créditos, onde publicar de graça e como cobrar. Sem saber programar.',
 ```
-`pain`, `tools`, `plan`, `forWho` e `notFor` ficam como estão.
+`tools`, `plan`, `forWho` e `notFor` ficam como estão.
+
+Em `pain.rows`, trocar a segunda linha (a dor com o nome que o público busca, e o mecanismo do livro Com Lovable):
+```ts
+      ['Queimar os créditos do Lovable no primeiro pedido', 'Um pedido gigante, um app que quebra na primeira mudança, e os créditos vão no conserto. As trilhas ensinam a planejar onde é grátis e construir onde gasta, uma tarefa por vez.'],
+```
 
 - [ ] **Step 2: FAQ**
 
@@ -406,6 +413,20 @@ Trocar o item `'Como recebo?'` e acrescentar o da Biblioteca antes de `'E se eu 
     ['Como recebo?', 'Assim que o Pix é confirmado, a própria página mostra os 6 livros para baixar. Sem cadastro e sem sair daqui.'],
     ['O que é a Biblioteca de Prompts do checkout?', 'Um sétimo PDF, opcional: os prompts da série organizados por etapa do projeto, mais 6 do dia a dia do autor. Aparece no checkout por mais R$ 9,90. A série funciona sem ela, porque cada capítulo já termina com o prompt da etapa.'],
 ```
+
+Acrescentar duas perguntas logo depois de `'Preciso saber programar?'` (as dúvidas que o público digita no Google):
+```ts
+    ['O Lovable é gratuito?', 'Tem plano grátis: 5 créditos por dia, até 30 por mês, conferido em novembro de 2026. Rende o mês inteiro ou acaba em dois dias, dependendo de como você pede. O livro Com Lovable ensina a escrever o pedido no Claude, de graça, e levar para o Lovable só o pedido pronto.'],
+    ['Isso é vibe coding?', 'É o nome que pegou para construir conversando com a IA. A série cobre o que fica de fora quando se fala só disso: validar a ideia antes, não deixar a IA esquecer o projeto, publicar no lugar certo e cobrar.'],
+```
+
+- [ ] **Step 2b: Título do Open Graph**
+
+Em `app/(c9)/do-zero-ao-lancamento/page.tsx`:
+```ts
+const OG_TITLE = 'Criar o app com IA leva cinco minutos. O difícil é o que vem depois.';
+```
+e o comentário do topo: `/* Página VSL da série Do Zero ao Lançamento (6 ebooks num Pix, a Biblioteca como order bump). */`. Incluir o arquivo no `git add` do Step 5.
 
 - [ ] **Step 3: `DZ_VSL` e `DZ_AUTHOR`**
 
@@ -441,8 +462,8 @@ Expected: nenhuma linha nova (regra de nenhum travessão).
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/do-zero.ts
-git commit -m "feat(do-zero): texto da página VSL, vídeo e bloco do autor"
+git add lib/do-zero.ts "app/(c9)/do-zero-ao-lancamento/page.tsx"
+git commit -m "feat(do-zero): texto da página VSL com o vocabulário da pesquisa de palavras"
 ```
 
 ---

@@ -55,9 +55,15 @@ test('livro avulso com bump antigo não libera nada', () => {
 });
 
 test('canSell: rascunho só vende em desenvolvimento', () => {
-  assert.equal(canSell(S, 'production'), false);
-  assert.equal(canSell(S, 'test'), false);
-  assert.equal(canSell(S, ''), false);
-  assert.equal(canSell(S, 'development'), true);
+  const draft = EBOOKS['dz-metodo'];
+  assert.equal(canSell(draft, 'production'), false);
+  assert.equal(canSell(draft, 'test'), false);
+  assert.equal(canSell(draft, ''), false);
+  assert.equal(canSell(draft, 'development'), true);
   assert.equal(canSell(EBOOKS.paraguai, 'production'), true);
+});
+
+test('a série está no ar e os livros avulsos seguem em rascunho', () => {
+  assert.equal(canSell(S, 'production'), true);
+  for (const b of [...DZ_BOOKS, B]) assert.equal(b.live, false, b.slug);
 });

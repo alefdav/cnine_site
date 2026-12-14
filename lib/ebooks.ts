@@ -164,7 +164,7 @@ export const EBOOKS: Record<EbookSlug, Ebook> = {
     cover: { src: '/do-zero/capa-o-metodo.webp', width: 600, height: 750 },
     salesPath: DZ_BASE,
     thankYouPath: `${DZ_BASE}/obrigado`,
-    live: false,
+    live: true,
     pixel: pixelProduct('ebook-do-zero-serie-completa-2026', 'Do Zero ao Lançamento: a série completa', 4700),
   },
 };

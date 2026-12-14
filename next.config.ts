@@ -1,7 +1,10 @@
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // As imagens já vão em webp no tamanho de uso; sem otimização sob demanda no Worker.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -9,7 +12,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Os PDFs cifrados dos guias são lidos em tempo de execução: precisam ir junto com a função que os entrega.
+  // Fallback de disco dos PDFs (next dev e Vercel). No Worker eles vêm do R2 (lib/ebook-source.ts).
   outputFileTracingIncludes: {
     "/api/ebook/[slug]/download": ["./private/*.pdf.enc"],
   },
@@ -24,3 +27,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Em `next dev`, expõe os bindings do wrangler.jsonc (EBOOKS) via getCloudflareContext().
+initOpenNextCloudflareForDev();

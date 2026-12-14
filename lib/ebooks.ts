@@ -41,7 +41,7 @@ export interface Ebook {
   parts?: EbookSlug[];
   /*
     Order bump no checkout: o livro complementar, a preço cheio, ou a troca
-    pela série (upgrade). O pacote não tem bump.
+    pela série (upgrade). A série oferece a Biblioteca de Prompts.
   */
   bump?: EbookSlug;
   upgrade?: EbookSlug;
@@ -58,7 +58,7 @@ export interface Ebook {
 }
 
 /*
-  Série "Do Zero ao Lançamento" (7 livros, conferidos em novembro de 2026).
+  Série "Do Zero ao Lançamento" (6 livros + a Biblioteca de Prompts como bump, conferidos em novembro de 2026).
   Páginas em app/(c9)/do-zero-ao-lancamento, texto em lib/do-zero.ts.
   Preço de cada livro e do pacote: só aqui.
 */
@@ -73,7 +73,6 @@ function dz(
   priceCents: number,
   pages: number,
   chapters: number,
-  bump: EbookSlug,
 ): Ebook {
   const externalId = `ebook-do-zero-${path}-2026`;
   const fullName = `Do Zero ao Lançamento: ${name}`;
@@ -94,12 +93,10 @@ function dz(
     thankYouPath: `${DZ_BASE}/${path}/obrigado`,
     live: false,
     pixel: pixelProduct(externalId, fullName, priceCents),
-    bump,
-    upgrade: 'dz-serie',
   };
 }
 
-const DZ_PARTS: EbookSlug[] = ['dz-metodo', 'dz-lovable', 'dz-claude', 'dz-no-ar', 'dz-tendencias', 'dz-obsidian', 'dz-prompts'];
+const DZ_PARTS: EbookSlug[] = ['dz-metodo', 'dz-lovable', 'dz-claude', 'dz-no-ar', 'dz-tendencias', 'dz-obsidian'];
 
 export const EBOOKS: Record<EbookSlug, Ebook> = {
   // produto prod_uyJ56LPA3n5ZL2HyxcCLKQFm na AbacatePay
@@ -141,39 +138,37 @@ export const EBOOKS: Record<EbookSlug, Ebook> = {
     pixel: EBOOK_EUA,
   },
 
-  // último argumento: o livro complementar oferecido no order bump
-  'dz-metodo': dz('dz-metodo', 'o-metodo', 'O-Metodo', 'O Método', 2499, 31, 7, 'dz-prompts'),
-  'dz-lovable': dz('dz-lovable', 'com-lovable', 'Com-Lovable', 'Com Lovable', 1799, 24, 5, 'dz-no-ar'),
-  'dz-claude': dz('dz-claude', 'com-o-claude', 'Com-o-Claude', 'Com o Claude', 1799, 20, 5, 'dz-obsidian'),
-  'dz-no-ar': dz('dz-no-ar', 'colocando-no-ar', 'Colocando-no-Ar', 'Colocando no Ar', 1799, 19, 6, 'dz-claude'),
-  'dz-tendencias': dz('dz-tendencias', 'identificando-tendencias', 'Identificando-Tendencias', 'Identificando Tendências', 1799, 19, 6, 'dz-metodo'),
-  'dz-obsidian': dz('dz-obsidian', 'memoria-obsidian-ia', 'Memoria-Obsidian-IA', 'Memória com Obsidian + IA', 1799, 23, 7, 'dz-prompts'),
-  'dz-prompts': dz('dz-prompts', 'biblioteca-de-prompts', 'Biblioteca-de-Prompts', 'Biblioteca de Prompts', 1299, 25, 7, 'dz-metodo'),
+  'dz-metodo': dz('dz-metodo', 'o-metodo', 'O-Metodo', 'O Método', 2499, 31, 7),
+  'dz-lovable': dz('dz-lovable', 'com-lovable', 'Com-Lovable', 'Com Lovable', 1799, 24, 5),
+  'dz-claude': dz('dz-claude', 'com-o-claude', 'Com-o-Claude', 'Com o Claude', 1799, 20, 5),
+  'dz-no-ar': dz('dz-no-ar', 'colocando-no-ar', 'Colocando-no-Ar', 'Colocando no Ar', 1799, 19, 6),
+  'dz-tendencias': dz('dz-tendencias', 'identificando-tendencias', 'Identificando-Tendencias', 'Identificando Tendências', 1799, 19, 6),
+  'dz-obsidian': dz('dz-obsidian', 'memoria-obsidian-ia', 'Memoria-Obsidian-IA', 'Memória com Obsidian + IA', 1799, 23, 7),
+  // order bump da série
+  'dz-prompts': dz('dz-prompts', 'biblioteca-de-prompts', 'Biblioteca-de-Prompts', 'Biblioteca de Prompts', 990, 25, 7),
   'dz-serie': {
     slug: 'dz-serie',
     externalId: 'ebook-do-zero-serie-completa-2026',
     name: 'Do Zero ao Lançamento: a série completa',
-    shortName: 'Do Zero ao Lançamento (7 livros)',
-    priceCents: 7499,
-    priceLabel: 'R$ 74,99',
-    pages: 161,
-    chapters: 43,
-    checkoutLine: `7 livros em PDF · 161 páginas · ${DZ_EDITION}`,
+    shortName: 'Do Zero ao Lançamento (6 livros)',
+    priceCents: 4700,
+    priceLabel: 'R$ 47,00',
+    pages: 136,
+    chapters: 36,
+    checkoutLine: `6 livros em PDF · 136 páginas · ${DZ_EDITION}`,
     fileName: '',
     parts: DZ_PARTS,
+    bump: 'dz-prompts',
     cover: { src: '/do-zero/capa-o-metodo.webp', width: 600, height: 750 },
     salesPath: DZ_BASE,
     thankYouPath: `${DZ_BASE}/obrigado`,
     live: false,
-    pixel: pixelProduct('ebook-do-zero-serie-completa-2026', 'Do Zero ao Lançamento: a série completa', 7499),
+    pixel: pixelProduct('ebook-do-zero-serie-completa-2026', 'Do Zero ao Lançamento: a série completa', 4700),
   },
 };
 
-/* Os 7 livros da série, na ordem de leitura. */
+/* Os 6 livros da série, na ordem de leitura (a Biblioteca é o bump). */
 export const DZ_BOOKS: Ebook[] = DZ_PARTS.map((s) => EBOOKS[s]);
-
-/* Quanto custam os 7 comprados um a um (a âncora honesta do pacote). */
-export const DZ_SEPARATE_CENTS = DZ_BOOKS.reduce((sum, e) => sum + e.priceCents, 0);
 
 export function formatBRL(cents: number): string {
   return `R$ ${(cents / 100).toFixed(2).replace('.', ',')}`;
@@ -185,6 +180,14 @@ export function ebookBySlug(slug: unknown): Ebook | undefined {
 
 export function ebookByExternalId(externalId: unknown): Ebook | undefined {
   return Object.values(EBOOKS).find((e) => e.externalId === externalId);
+}
+
+/*
+  Rascunho (live: false) não vende: /api/pix recusa. A exceção é o
+  `next dev`, para testar o checkout antes de pôr no ar.
+*/
+export function canSell(ebook: Ebook, env: string | undefined = process.env.NODE_ENV): boolean {
+  return ebook.live || env === 'development';
 }
 
 export interface Purchase {

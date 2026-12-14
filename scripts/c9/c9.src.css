@@ -322,6 +322,10 @@ canvas.tr { left: auto; right: 0; top: 0 }
 @media (max-width: 900px) {
   .hg, .split, .dh, .faq .w, .cols { grid-template-columns: minmax(0, 1fr); gap: 36px }
   .hg { padding: 40px 0 200px }
+  .hero.eb.vsl .hv { padding: 32px 0 180px }
+  .hero.eb.vsl h1 { font-size: 34px }
+  .eb-vsl video { border-radius: 10px }
+  .hero.eb.vsl .eb-safe { font-size: 13px }
   .hero h1 { font-size: 44px }
   h2, .end h2 { font-size: 38px }
   .ih { flex-direction: column; align-items: start; gap: 20px }
@@ -375,6 +379,20 @@ a.eb-ed { border: 1px solid var(--on-line); background: var(--on-fill); border-r
 a.eb-ed:hover { border-color: var(--on-faint) }
 .hero.eb h1 { font-size: 60px }
 .hero.eb .badge { margin-bottom: 24px }
+/* VSL: topo em coluna, vídeo grande no meio */
+.hero.eb.vsl .hv { position: relative; z-index: 5; display: grid; justify-items: center; text-align: center; padding: 48px 0 220px; max-width: 920px }
+.hero.eb.vsl h1 { font-size: 52px; max-width: 24ch }
+.hero.eb.vsl .l { max-width: 62ch; margin-top: 28px }
+.eb-vsl { width: 100%; margin-top: 32px }
+.eb-vsl video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--ink); box-shadow: 0 30px 80px var(--shade), 0 0 0 1px var(--on-line) }
+.eb-vsl .eb-shelf { max-width: 440px; margin: 0 auto; text-align: left }
+.eb-vsl .eb-shelf .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.hero.eb.vsl .eb-buy { margin-top: 28px; justify-items: center }
+.hero.eb.vsl .eb-buy .eb-row, .hero.eb.vsl .eb-buy .btns { justify-content: center }
+.hero.eb.vsl .eb-safe { margin-top: 16px; text-align: center }
+.eb-author.pic { grid-template-columns: 72px minmax(0, 1fr) }
+.eb-author.pic img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line-2) }
+div.eb-bk { cursor: default }
 .eb-buy { margin-top: 32px }
 .eb-row { display: flex; align-items: center; gap: 16px }
 .eb-thumb { display: none; flex: none; width: 84px; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--on-line), 0 14px 30px var(--shade) }

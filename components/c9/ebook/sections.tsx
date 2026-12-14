@@ -249,7 +249,7 @@ export function Author({ person }: { person?: { name: string; role: string; phot
   }
   return (
     <div className="eb-author pic">
-      <Image src={person.photo} alt={`Foto de ${person.name}`} width={400} height={400} sizes="72px" />
+      <Image src={person.photo} alt="" width={400} height={400} sizes="72px" />
       <p>
         <b>
           Quem escreveu: {person.name}, {person.role}.

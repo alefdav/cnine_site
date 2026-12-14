@@ -325,7 +325,7 @@
   .c9 .hero.eb.vsl .hv { padding: 32px 0 180px }
   .c9 .hero.eb.vsl h1 { font-size: 34px }
   .c9 .eb-vsl video { border-radius: 10px }
-  .c9 .eb-safe { flex-wrap: wrap; font-size: 13px }
+  .c9 .hero.eb.vsl .eb-safe { font-size: 13px }
   .c9 .hero h1 { font-size: 44px }
   .c9 h2, .c9 .end h2 { font-size: 38px }
   .c9 .ih { flex-direction: column; align-items: start; gap: 20px }
@@ -389,10 +389,9 @@
 .c9 .eb-vsl .eb-shelf .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .c9 .hero.eb.vsl .eb-buy { margin-top: 28px; justify-items: center }
 .c9 .hero.eb.vsl .eb-buy .eb-row, .c9 .hero.eb.vsl .eb-buy .btns { justify-content: center }
-.c9 .eb-safe { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 14px; color: var(--on-soft) }
+.c9 .hero.eb.vsl .eb-safe { margin-top: 16px; text-align: center }
 .c9 .eb-author.pic { grid-template-columns: 72px minmax(0, 1fr) }
 .c9 .eb-author.pic img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line-2) }
-.c9 .eb-author small { display: block; margin-top: 8px; font-size: 13px; color: var(--faint, var(--muted)) }
 .c9 div.eb-bk { cursor: default }
 .c9 .eb-buy { margin-top: 32px }
 .c9 .eb-row { display: flex; align-items: center; gap: 16px }

@@ -1,6 +1,6 @@
 import type { SosPage } from '@/lib/sos-content';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://c9company.com.br';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://cnine.company';
 
 /* Só o que tem preço fixo público (o diagnóstico grátis). O resto é orçado caso a caso. */
 interface Offer {

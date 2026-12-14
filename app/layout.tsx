@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://c9company.com.br";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://cnine.company";
 
 export const viewport: Viewport = {
   width: "device-width",

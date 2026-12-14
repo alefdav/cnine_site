@@ -3,7 +3,7 @@ import { EBOOKS } from '@/lib/ebooks';
 import { SERVICES } from '@/lib/c9';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://c9company.com.br';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cnine.company';
 
   return [
     {

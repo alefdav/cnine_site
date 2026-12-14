@@ -60,7 +60,7 @@ export function SeriesPageView() {
   const P = EBOOKS['dz-serie'];
   const S = DZ_SERIES;
   const label = `Quero a série por ${P.priceLabel}`;
-  const meta = `6 livros · ${P.pages} páginas · download na hora`;
+  const meta = `6 livros, ${P.pages} páginas, download na hora`;
 
   return (
     <>
@@ -73,9 +73,6 @@ export function SeriesPageView() {
         <div className="floor" />
         <EbookNav right={<span className="eb-ed">Conferido em {DZ_EDITION}</span>} />
         <div className="w hv">
-          <p className="badge">
-            <b>6 ebooks</b>Série Do Zero ao Lançamento
-          </p>
           <h1>
             {S.h1[0]}
             <br />
@@ -101,7 +98,7 @@ export function SeriesPageView() {
           <p className="l">{S.lede}</p>
           <BuyBlock ebook={P} label={label} meta={meta} placement="hero" more={{ href: '#livros', text: 'Ver os 6 livros' }} />
           <p className="eb-safe">
-            <Icon name="shield" size={18} />7 dias para pedir o dinheiro de volta · Pix para {LEGAL_NAME}, {LEGAL_ID}
+            Pix para {LEGAL_NAME}, {LEGAL_ID}
           </p>
         </div>
         <Grain id="g1" />
@@ -130,7 +127,7 @@ export function SeriesPageView() {
                   um caminho só.
                 </h2>
                 <p className="eb-meta">
-                  {P.pages} páginas · {P.chapters} capítulos · conferido em {DZ_EDITION}
+                  {P.pages} páginas e {P.chapters} capítulos, conferidos em {DZ_EDITION}
                 </p>
               </div>
               <p className="lede">Comece pelo Método. Escolha uma trilha de construção. Abra os outros quando chegar a hora.</p>
@@ -173,7 +170,7 @@ export function SeriesPageView() {
         </section>
 
         <Fit forWho={S.forWho} notFor={S.notFor}>
-          <Author person={{ ...DZ_AUTHOR, legal: `${LEGAL_NAME} · ${LEGAL_ID}` }} />
+          <Author person={DZ_AUTHOR} />
         </Fit>
 
         <Sample

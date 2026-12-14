@@ -381,11 +381,12 @@
 .c9 .hero.eb .badge { margin-bottom: 24px }
 /* VSL: topo em coluna, vídeo grande no meio */
 .c9 .hero.eb.vsl .hv { position: relative; z-index: 5; display: grid; justify-items: center; text-align: center; padding: 48px 0 220px; max-width: 920px }
-.c9 .hero.eb.vsl h1 { font-size: 52px; max-width: 18ch }
+.c9 .hero.eb.vsl h1 { font-size: 52px; max-width: 24ch }
 .c9 .hero.eb.vsl .l { max-width: 62ch; margin-top: 28px }
 .c9 .eb-vsl { width: 100%; margin-top: 32px }
 .c9 .eb-vsl video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--ink); box-shadow: 0 30px 80px var(--shade), 0 0 0 1px var(--on-line) }
-.c9 .eb-vsl .eb-shelf { max-width: 560px; margin: 0 auto; text-align: left }
+.c9 .eb-vsl .eb-shelf { max-width: 440px; margin: 0 auto; text-align: left }
+.c9 .eb-vsl .eb-shelf .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .c9 .hero.eb.vsl .eb-buy { margin-top: 28px; justify-items: center }
 .c9 .hero.eb.vsl .eb-buy .eb-row, .c9 .hero.eb.vsl .eb-buy .btns { justify-content: center }
 .c9 .eb-safe { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 14px; color: var(--on-soft) }

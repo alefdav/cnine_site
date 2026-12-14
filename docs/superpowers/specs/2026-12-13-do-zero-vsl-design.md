@@ -1,7 +1,7 @@
 # Do Zero ao Lançamento: página VSL da série com order bump
 
 - **Data:** 2026-12-13
-- **Status:** aprovado em conversa (oferta, formato e ordem); aguardando revisão desta spec
+- **Status:** aprovado (Alef, 2026-12-13), com as decisões da seção "Decisões de 2026-12-13"
 - **Guia de referência:** "Guia de páginas de venda com VSL" (Alef, 2026-12-13), adaptado às regras da série (sem depoimento, contador, estoque nem preço riscado)
 
 ## Objetivo
@@ -46,16 +46,15 @@ Vender só a série completa numa página com vídeo de vendas (VSL) no topo, co
 
 Visual c9 que já existe (céu cobalto, nuvens em retícula). Ordem do guia, compactada para ticket baixo:
 
-1. **Topo:** headline curta + subheadline, vídeo, botão "Quero a série por R$ 47" (visível desde o início: ticket baixo mostra o preço cedo), e embaixo do botão: garantia de 7 dias + "Pix para C9 Company, CNPJ __".
+1. **Topo:** headline curta + subheadline, vídeo, botão "Quero a série por R$ 47" (visível desde o início: ticket baixo mostra o preço cedo), e embaixo do botão: garantia de 7 dias + "Pix para C9 COMPANY LTDA, CNPJ 39.710.160/0001-60" (de `LEGAL_NAME`/`LEGAL_ID` em `lib/content.ts`).
 2. **Dor:** três linhas, reaproveitando `pain` de O Método ("projeto com IA morre antes do código").
 3. **Mecanismo:** "a parte difícil não é o código" em 4 passos (ideia, validar, construir em etapas, cobrar).
 4. **Os 6 livros (stack):** capa + a transformação de cada um, sem valor por item.
 5. **Amostra:** páginas reais dos livros (`public/do-zero/pagina-*.webp`).
-6. **Autor (no lugar de prova social):** nome, foto, "sou dev", projetos reais citados de forma anônima, CNPJ. Responde à objeção nº 1 da previsão ("parece golpe").
-7. **Ancoragem honesta:** comparação com o custo da alternativa (ex.: orçamento de um site simples feito por terceiro). Só com número que dá para defender; se não houver, a seção sai.
-8. **Garantia:** 7 dias, Pix de volta pelo WhatsApp.
-9. **FAQ:** reaproveitar e enxugar o da série.
-10. **Fechamento:** botão de novo.
+6. **Autor (no lugar de prova social):** Alef David, foto (`public/do-zero/autor.webp`, do LinkedIn), "Product Engineer, há mais de 8 anos constrói produtos web de ponta a ponta", os exemplos reais anônimos do `Author()` atual, empresa e CNPJ. Responde à objeção nº 1 da previsão ("parece golpe").
+7. **Garantia:** 7 dias, Pix de volta pelo WhatsApp.
+8. **FAQ:** reaproveitar e enxugar o da série.
+9. **Fechamento:** botão de novo.
 
 Sem cronômetro, sem urgência inventada, sem depoimento.
 
@@ -74,9 +73,11 @@ Sem cronômetro, sem urgência inventada, sem depoimento.
 - Anúncios, campanha e pixel além do que já existe.
 - A/B de preço (fica para depois do primeiro dado real).
 
-## Pendências que dependem do Alef
-- Foto e texto do bloco do autor; o CNPJ que aparece no Pix.
-- Número defensável para a ancoragem, ou a decisão de não ter essa seção.
+## Decisões de 2026-12-13
+- Autor com nome e foto (Alef David); dados e foto do LinkedIn dele.
+- Seção de ancoragem de preço removida (sem número defensável).
+- CNPJ já existe no código (`LEGAL_ID`).
+- VSL pronto (`brand/vsl-do-zero/vsl-do-zero.mp4`, 1:58, voz Pedro). Hospedagem: Cloudflare R2 público; a página lê a URL de `DZ_VSL` em `lib/do-zero.ts` e mostra o mosaico se estiver vazia. A versão com música troca só o arquivo.
 
 ## Testes
 - `resolvePurchase`: série sozinha (4700) libera 6 arquivos; série + bump (5690) libera 7; valor diferente não libera nada.

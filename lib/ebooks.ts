@@ -91,8 +91,8 @@ function dz(
     fileName: `Do-Zero-ao-Lancamento-${file}.pdf`,
     encryptedFile: `ebook-do-zero-${path}.pdf.enc`,
     cover: { src: `/do-zero/capa-${path}.webp`, width: 600, height: 750 },
-    salesPath: `${DZ_BASE}/${path}`,
-    thankYouPath: `${DZ_BASE}/${path}/obrigado`,
+    salesPath: DZ_BASE,
+    thankYouPath: `${DZ_BASE}/obrigado`,
     live: false,
     pixel: pixelProduct(externalId, fullName, priceCents),
   };

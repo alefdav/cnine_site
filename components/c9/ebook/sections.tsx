@@ -232,16 +232,30 @@ export function Fit({ forWho, notFor, children }: { forWho: string[]; notFor: st
   );
 }
 
-export function Author() {
+export function Author({ person }: { person?: { name: string; role: string; photo: string; text: string; legal?: string } }) {
+  if (!person) {
+    return (
+      <div className="eb-author">
+        <span className="ic">
+          <Icon name="code" />
+        </span>
+        <p>
+          <b>Quem escreveu.</b> O dev que constrói os sites, sistemas e páginas de venda da C9, para clientes e para projetos
+          próprios. Os exemplos vêm desse trabalho: o painel de um clube que controlava mensalidades num caderno, a página de
+          uma clínica com a paleta tirada das fotos da sala, o sistema de memória que nasceu de centenas de notas soltas.
+        </p>
+      </div>
+    );
+  }
   return (
-    <div className="eb-author">
-      <span className="ic">
-        <Icon name="code" />
-      </span>
+    <div className="eb-author pic">
+      <Image src={person.photo} alt={`Foto de ${person.name}`} width={400} height={400} sizes="72px" />
       <p>
-        <b>Quem escreveu.</b> O dev que constrói os sites, sistemas e páginas de venda da C9, para clientes e para projetos
-        próprios. Os exemplos vêm desse trabalho: o painel de um clube que controlava mensalidades num caderno, a página de
-        uma clínica com a paleta tirada das fotos da sala, o sistema de memória que nasceu de centenas de notas soltas.
+        <b>
+          Quem escreveu: {person.name}, {person.role}.
+        </b>{' '}
+        {person.text}
+        {person.legal && <small>{person.legal}</small>}
       </p>
     </div>
   );

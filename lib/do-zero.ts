@@ -589,8 +589,6 @@ Recepcionista de clínica, usando no celular, com pressa.
   },
 };
 
-export const DZ_PATHS = Object.keys(DZ_PAGES) as DzPath[];
-
 /* Página da série completa. */
 export const DZ_SERIES = {
   seoTitle: 'Criar app com IA, do zero ao primeiro cliente | 6 ebooks',
@@ -663,10 +661,6 @@ export const DZ_AUTHOR = {
   photo: '/do-zero/autor.webp',
   text: 'Há mais de 8 anos construo produtos web de ponta a ponta, para clientes da C9 e para projetos próprios. Os exemplos dos livros vêm desse trabalho: o painel de um clube que controlava mensalidades num caderno, a página de uma clínica com a paleta tirada das fotos da sala, o sistema de memória que nasceu de centenas de notas soltas.',
 };
-
-export function dzBook(path: string): DzBook | undefined {
-  return path in DZ_PAGES ? DZ_PAGES[path as DzPath] : undefined;
-}
 
 /* Páginas de amostra (public/do-zero/pagina-<livro>-<n>.webp), legenda = capítulo real. */
 export const DZ_SAMPLE_PAGES: Record<DzPath, string[]> = {

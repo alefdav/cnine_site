@@ -5,7 +5,8 @@ import { EBOOKS, canSell, ebookBySlug, PIX_EXPIRES_IN_SECONDS } from '@/lib/eboo
   Cria o Pix de um guia (body.product = slug em lib/ebooks.ts; sem ele, o
   Paraguai, primeiro guia). O preço sai daqui, nunca do navegador. Order
   bump: body.bump soma o livro complementar do guia (a preço cheio) e
-  body.upgrade troca o guia pela série; os dois só valem para o que o
+  body.upgrade troca o guia pela série (sem uso desde a série a R$ 47,
+  mantido para Pix antigos); os dois só valem para o que o
   registro oferece àquele guia. Produto em rascunho (live: false) recebe 403,
   exceto no next dev. Sem
   objeto `customer` (a API exige nome, e-mail, CPF e celular juntos): o e-mail
@@ -65,6 +66,7 @@ export async function POST(request: Request) {
   // Upgrade: o Pix passa a ser da série (que não tem bump). Senão, o bump opcional do guia.
   const ebook = body.upgrade === true && chosen.upgrade ? EBOOKS[chosen.upgrade] : chosen;
   const bump = ebook === chosen && body.bump === true && chosen.bump ? EBOOKS[chosen.bump] : undefined;
+  // O bump não passa por canSell de propósito: dz-prompts só se vende como bump e fica live: false.
   const amount = ebook.priceCents + (bump?.priceCents ?? 0);
 
   // Rascunho não vende (a página fica acessível pelo link, mas sem checkout).

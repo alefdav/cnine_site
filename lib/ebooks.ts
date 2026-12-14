@@ -40,25 +40,27 @@ export interface Ebook {
   /* Pacote: os guias que o Pix dele libera. */
   parts?: EbookSlug[];
   /*
-    Order bump no checkout: o livro complementar, a preço cheio, ou a troca
-    pela série (upgrade). A série oferece a Biblioteca de Prompts.
+    Order bump no checkout: o livro complementar, a preço cheio. A série
+    oferece a Biblioteca de Prompts.
   */
   bump?: EbookSlug;
+  /* Troca pela série (sem uso desde a série a R$ 47, mantido para Pix antigos). */
   upgrade?: EbookSlug;
   cover: { src: string; width: number; height: number };
   salesPath: string;
   thankYouPath: string;
   /*
     Rascunho oculto enquanto false: noindex, fora do sitemap, faixa de
-    rascunho e nenhum evento de compra no pixel. O checkout funciona se houver
-    chave no ambiente.
+    rascunho e nenhum evento de compra no pixel. Rascunho não vende fora do
+    `next dev` (ver canSell); a página abre pelo link, com noindex.
   */
   live: boolean;
   pixel: PixelProduct;
 }
 
 /*
-  Série "Do Zero ao Lançamento" (6 livros + a Biblioteca de Prompts como bump, conferidos em novembro de 2026).
+  Série "Do Zero ao Lançamento" (6 livros + a Biblioteca de Prompts como
+  bump, conferidos em novembro de 2026).
   Páginas em app/(c9)/do-zero-ao-lancamento, texto em lib/do-zero.ts.
   Preço de cada livro e do pacote: só aqui.
 */

@@ -46,9 +46,18 @@ test('valor que não bate não libera nada', () => {
   assert.equal(resolvePurchase({ product: S.externalId }, 5690), undefined);
 });
 
+test('bump que a série não oferece não libera nada', () => {
+  assert.equal(resolvePurchase({ product: S.externalId, bump: EBOOKS['dz-metodo'].externalId }, 4700 + 2499), undefined);
+});
+
+test('livro avulso com bump antigo não libera nada', () => {
+  assert.equal(resolvePurchase({ product: EBOOKS['dz-metodo'].externalId, bump: B.externalId }, 2499 + 1299), undefined);
+});
+
 test('canSell: rascunho só vende em desenvolvimento', () => {
   assert.equal(canSell(S, 'production'), false);
-  assert.equal(canSell(S, undefined), false);
+  assert.equal(canSell(S, 'test'), false);
+  assert.equal(canSell(S, ''), false);
   assert.equal(canSell(S, 'development'), true);
   assert.equal(canSell(EBOOKS.paraguai, 'production'), true);
 });

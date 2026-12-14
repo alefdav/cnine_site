@@ -65,24 +65,22 @@ export function PixSheet({ ebook: slug, bumpPitch }: { ebook: EbookSlug; bumpPit
 
             {bumpEbook && (
               <div className="bumps" role="group" aria-label="Adicione ao pedido">
-                {bumpEbook && (
-                  <label className={extra === 'bump' ? 'opt on' : 'opt'}>
-                    <input
-                      type="checkbox"
-                      checked={extra === 'bump'}
-                      disabled={step === 'creating'}
-                      onChange={(e) => setExtra(e.target.checked ? 'bump' : 'none')}
-                    />
-                    <Image src={bumpEbook.cover.src} alt="" width={bumpEbook.cover.width} height={bumpEbook.cover.height} sizes="44px" />
-                    <span>
-                      <b>Sim, quero também {bumpEbook.shortName}</b>
-                      <small>
-                        + {bumpEbook.priceLabel}
-                        {bumpPitch ? ` · ${bumpPitch}` : ''}
-                      </small>
-                    </span>
-                  </label>
-                )}
+                <label className={extra === 'bump' ? 'opt on' : 'opt'}>
+                  <input
+                    type="checkbox"
+                    checked={extra === 'bump'}
+                    disabled={step === 'creating'}
+                    onChange={(e) => setExtra(e.target.checked ? 'bump' : 'none')}
+                  />
+                  <Image src={bumpEbook.cover.src} alt="" width={bumpEbook.cover.width} height={bumpEbook.cover.height} sizes="44px" />
+                  <span>
+                    <b>Sim, quero também {bumpEbook.shortName}</b>
+                    <small>
+                      + {bumpEbook.priceLabel}
+                      {bumpPitch ? ` · ${bumpPitch}` : ''}
+                    </small>
+                  </span>
+                </label>
                 <p className="tot">
                   Total <b>{total}</b>
                 </p>

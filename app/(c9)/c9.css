@@ -322,6 +322,10 @@
 @media (max-width: 900px) {
   .c9 .hg, .c9 .split, .c9 .dh, .c9 .faq .w, .c9 .cols { grid-template-columns: minmax(0, 1fr); gap: 36px }
   .c9 .hg { padding: 40px 0 200px }
+  .c9 .hero.eb.vsl .hv { padding: 32px 0 180px }
+  .c9 .hero.eb.vsl h1 { font-size: 34px }
+  .c9 .eb-vsl video { border-radius: 10px }
+  .c9 .hero.eb.vsl .eb-safe { font-size: 13px }
   .c9 .hero h1 { font-size: 44px }
   .c9 h2, .c9 .end h2 { font-size: 38px }
   .c9 .ih { flex-direction: column; align-items: start; gap: 20px }
@@ -375,6 +379,20 @@
 .c9 a.eb-ed:hover { border-color: var(--on-faint) }
 .c9 .hero.eb h1 { font-size: 60px }
 .c9 .hero.eb .badge { margin-bottom: 24px }
+/* VSL: topo em coluna, vídeo grande no meio */
+.c9 .hero.eb.vsl .hv { position: relative; z-index: 5; display: grid; justify-items: center; text-align: center; padding: 48px 0 220px; max-width: 920px }
+.c9 .hero.eb.vsl h1 { font-size: 52px; max-width: 24ch }
+.c9 .hero.eb.vsl .l { max-width: 62ch; margin-top: 28px }
+.c9 .eb-vsl { width: 100%; margin-top: 32px }
+.c9 .eb-vsl video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--ink); box-shadow: 0 30px 80px var(--shade), 0 0 0 1px var(--on-line) }
+.c9 .eb-vsl .eb-shelf { max-width: 440px; margin: 0 auto; text-align: left }
+.c9 .eb-vsl .eb-shelf .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.c9 .hero.eb.vsl .eb-buy { margin-top: 28px; justify-items: center }
+.c9 .hero.eb.vsl .eb-buy .eb-row, .c9 .hero.eb.vsl .eb-buy .btns { justify-content: center }
+.c9 .hero.eb.vsl .eb-safe { margin-top: 16px; text-align: center }
+.c9 .eb-author.pic { grid-template-columns: 72px minmax(0, 1fr) }
+.c9 .eb-author.pic img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line-2) }
+.c9 div.eb-bk { cursor: default }
 .c9 .eb-buy { margin-top: 32px }
 .c9 .eb-row { display: flex; align-items: center; gap: 16px }
 .c9 .eb-thumb { display: none; flex: none; width: 84px; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--on-line), 0 14px 30px var(--shade) }

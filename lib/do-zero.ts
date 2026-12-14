@@ -589,21 +589,19 @@ Recepcionista de clínica, usando no celular, com pressa.
   },
 };
 
-export const DZ_PATHS = Object.keys(DZ_PAGES) as DzPath[];
-
 /* Página da série completa. */
 export const DZ_SERIES = {
-  seoTitle: 'Do Zero ao Lançamento: crie e lance seu projeto com IA, sem programar | 7 ebooks',
+  seoTitle: 'Criar app com IA, do zero ao primeiro cliente | 6 ebooks',
   description:
-    'Série com 7 ebooks em PDF: o método da ideia ao primeiro cliente, as trilhas Lovable e Claude, onde publicar de graça, tendências, memória do projeto e 42 prompts prontos. R$ 74,99 no Pix.',
-  h1: ['Tire a ideia do papel com IA,', 'do zero ao primeiro cliente.'] as [string, string],
-  lede: 'A IA já escreve o código. O que trava é o resto: saber o que construir, validar, não se perder, publicar e cobrar. São 7 livros com o método, as ferramentas grátis e 42 prompts prontos.',
+    '6 ebooks para criar app ou site com IA sem programar: validar a ideia, usar o Lovable sem queimar créditos, publicar de graça e cobrar. R$ 47 no Pix.',
+  h1: ['Criar o app com IA leva cinco minutos.', 'O difícil é o que vem depois.'] as [string, string],
+  lede: 'Seis livros com o que vem depois do código: o que construir, como validar, como usar o Lovable sem queimar os créditos, onde publicar de graça e como cobrar. Sem saber programar.',
   pain: {
     h2: 'A parte difícil\nnão é o código.',
     lede: 'Quem trava num projeto com IA quase nunca trava no código. Trava num destes cinco pontos, e cada um tem um livro na série.',
     rows: [
       ['Construir o que ninguém quer', 'Meses num app que ninguém pediu. O Método valida com 10 conversas antes da primeira tela.'],
-      ['Gastar os créditos no primeiro pedido', 'Um pedido gigante, um app que quebra na primeira mudança. As trilhas ensinam a planejar de graça e construir uma tarefa por vez.'],
+      ['Queimar os créditos do Lovable no primeiro pedido', 'Um pedido gigante, um app que quebra na primeira mudança, e os créditos vão no conserto. As trilhas ensinam a planejar onde é grátis e construir onde gasta, uma tarefa por vez.'],
       ['A IA esquecer o que foi decidido', 'Cada conversa começa do zero. Por volta da terceira semana, o projeto vira bagunça. O caderno do projeto resolve.'],
       ['Publicar no lugar errado', 'O plano grátis da Vercel não permite uso comercial. Colocando no Ar compara as opções antes de você vender.'],
       ['Não saber cobrar', 'Pix sem mensalidade, como dar o preço e os primeiros clientes sem verba. Está em O Método.'],
@@ -631,18 +629,38 @@ export const DZ_SERIES = {
   ],
   faq: [
     ['Preciso saber programar?', 'Não. A série foi escrita para quem nunca programou. A IA escreve o código; os livros ensinam a decidir, pedir, testar, publicar e cobrar.'],
+    ['O Lovable é gratuito?', 'Tem plano grátis: 5 créditos por dia, até 30 por mês, conferido em novembro de 2026. Rende o mês inteiro ou acaba em dois dias, dependendo de como você pede. O livro Com Lovable ensina a escrever o pedido no Claude, de graça, e levar para o Lovable só o pedido pronto.'],
+    ['Isso é vibe coding?', 'É o nome que pegou para construir conversando com a IA. A série cobre o que fica de fora quando se fala só disso: validar a ideia antes, não deixar a IA esquecer o projeto, publicar no lugar certo e cobrar.'],
     ['Vou ter que pagar alguma ferramenta?', 'Não para começar. Tudo começa no plano grátis, e cada livro avisa antes quando um limite pode te pegar. A única exceção paga é o Claude Code (US$ 20 por mês), que é opcional e só entra quando o projeto cresce. Domínio próprio, cerca de R$ 40 por ano, só depois de validar.'],
     ['Lovable ou Claude: qual trilha eu sigo?', 'Lovable se você quer construir conversando, sem lidar com arquivos. Claude se você quer mais controle e não depender de plataforma. Na série completa você leva as duas e escolhe depois.'],
     ['Preços e limites de ferramenta não mudam?', 'Mudam. Tudo foi conferido em novembro de 2026, e cada livro diz onde conferir antes de você depender de um limite.'],
     ['A série é patrocinada por alguma dessas empresas?', 'Não. O livro Colocando no Ar avisa que alguns links podem ser de parceiros, com comissão para o autor e sem custo a mais para você.'],
-    ['Como recebo?', 'Assim que o Pix é confirmado, a própria página mostra os 7 livros para baixar. Sem cadastro e sem sair daqui.'],
+    ['Como recebo?', 'Assim que o Pix é confirmado, a própria página mostra os 6 livros para baixar. Sem cadastro e sem sair daqui.'],
+    ['O que é a Biblioteca de Prompts do checkout?', 'Um sétimo PDF, opcional: os prompts da série organizados por etapa do projeto, mais 6 do dia a dia do autor. Aparece no checkout por mais R$ 9,90. A série funciona sem ela, porque cada capítulo já termina com o prompt da etapa.'],
     ['E se eu não gostar?', REFUND],
   ] as [string, string][],
 };
 
-export function dzBook(path: string): DzBook | undefined {
-  return path in DZ_PAGES ? DZ_PAGES[path as DzPath] : undefined;
-}
+/*
+  O VSL da página (brand/vsl-do-zero, versão 720p). Servido de public/ pelo
+  CDN da Vercel; `src` vazio mostra o mosaico das capas no lugar. Versão nova do vídeo = arquivo novo
+  (-v2, -v3), para não brigar com cache.
+*/
+export const DZ_VSL = {
+  src: '/do-zero/vsl-do-zero-v1.mp4',
+  poster: '/do-zero/vsl-poster.webp',
+  width: 1280,
+  height: 720,
+  label: 'Vídeo: Do Zero ao Lançamento em 2 minutos, com legenda',
+};
+
+/* Quem escreveu: a resposta ao "parece golpe" (previsão de 2026-11-17). Dados do LinkedIn do Alef. */
+export const DZ_AUTHOR = {
+  name: 'Alef David',
+  role: 'Product Engineer na C9 Company',
+  photo: '/do-zero/autor.webp',
+  text: 'Há mais de 8 anos construo produtos web de ponta a ponta, para clientes da C9 e para projetos próprios. Os exemplos dos livros vêm desse trabalho: o painel de um clube que controlava mensalidades num caderno, a página de uma clínica com a paleta tirada das fotos da sala, o sistema de memória que nasceu de centenas de notas soltas.',
+};
 
 /* Páginas de amostra (public/do-zero/pagina-<livro>-<n>.webp), legenda = capítulo real. */
 export const DZ_SAMPLE_PAGES: Record<DzPath, string[]> = {
